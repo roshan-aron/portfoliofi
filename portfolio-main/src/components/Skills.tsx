@@ -10,7 +10,7 @@ const skillCategories = [
   {
     title: 'Backend',
     icon: Database,
-    skills: ['Node.js', 'mysql', 'mongodb'],
+    skills: ['mysql', 'mongodb'],
   },
   /* {
      title: 'Design & UI/UX',

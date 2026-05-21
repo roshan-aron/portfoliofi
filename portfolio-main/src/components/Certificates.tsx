@@ -2,7 +2,7 @@ import { motion } from 'motion/react';
 import { Award, ExternalLink, ShieldCheck, GraduationCap } from 'lucide-react';
 
 const certificates = [
-  {
+  /* {
     title: 'AWS Certified Solutions Architect',
     issuer: 'Amazon Web Services',
     date: '2023',
@@ -22,13 +22,13 @@ const certificates = [
     date: '2022',
     icon: Award,
     id: 'META-345678',
-  },
+  }, */
   {
-    title: 'Cybersecurity Professional',
-    issuer: 'IBM',
-    date: '2022',
+    title: 'Database Programming with SQL',
+    issuer: 'Oracle Academy',
+    date: '2025',
     icon: ShieldCheck,
-    id: 'IBM-901234',
+    id: 'DBPW',
   },
 ];
 
@@ -37,19 +37,19 @@ export default function Certificates() {
     <section id="certificates" className="py-32 bg-black text-white px-8">
       <div className="container mx-auto">
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-12 mb-20">
-          <motion.div 
+          <motion.div
             initial={{ opacity: 0, y: 30 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             className="space-y-6"
           >
             <div className="flex items-center gap-4">
-              <motion.div 
+              <motion.div
                 initial={{ width: 0 }}
                 whileInView={{ width: 48 }}
                 viewport={{ once: true }}
                 transition={{ duration: 1, delay: 0.3 }}
-                className="h-[1px] bg-accent transition-colors" 
+                className="h-[1px] bg-accent transition-colors"
               />
               <h2 className="text-sm font-bold tracking-[0.4em] text-accent uppercase transition-colors">Verifiable Credentials</h2>
             </div>
@@ -73,7 +73,7 @@ export default function Certificates() {
                 <cert.icon size={32} className="text-zinc-500 group-hover:text-accent transition-colors" />
                 <div className="absolute inset-0 bg-accent/20 blur-2xl opacity-0 group-hover:opacity-100 transition-opacity" />
               </div>
-              
+
               <div className="flex-grow space-y-2">
                 <div className="flex items-center justify-between">
                   <span className="text-[10px] font-bold tracking-[0.2em] text-accent uppercase">{cert.issuer}</span>
@@ -82,7 +82,7 @@ export default function Certificates() {
                 <h4 className="text-xl md:text-2xl font-bold uppercase tracking-tight group-hover:text-white transition-colors">{cert.title}</h4>
                 <div className="flex items-center justify-between">
                   <p className="text-zinc-500 text-xs font-mono">ID: {cert.id}</p>
-                  <motion.button 
+                  <motion.button
                     whileHover={{ scale: 1.1 }}
                     className="text-zinc-500 hover:text-accent transition-colors"
                   >

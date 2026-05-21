@@ -4,12 +4,20 @@ import React, { useRef, MouseEvent } from 'react';
 
 const projects = [
   {
-    title: 'Neon Nexus',
-    category: 'E-Commerce Platform',
-    image: 'https://images.unsplash.com/photo-1550745165-9bc0b252726f?auto=format&fit=crop&q=80&w=800',
-    tags: ['React', 'Node.js', 'Stripe'],
+    title: 'Krishi Connect',
+    category: 'Agricultural Marketplace',
+    image: 'https://images.unsplash.com/photo-1586771107445-d3ca888129ff?auto=format&fit=crop&q=80&w=800',
+    tags: ['Spring Boot', 'Java', 'MySQL'],
+    github: 'https://github.com/roshan-aron/Krishi-Connect',
   },
   {
+    title: 'Zuno',
+    category: 'Music App',
+    image: 'logo.jpeg',
+    tags: ['React', 'Node.js', 'Tailwind CSS'],
+    github: 'https://github.com/roshan-aron/neoplay',
+  },
+  /*{
     title: 'Pulse Analytics',
     category: 'Dashboard System',
     image: 'https://images.unsplash.com/photo-1551288049-bbda4833effb?auto=format&fit=crop&q=80&w=800',
@@ -26,7 +34,7 @@ const projects = [
     category: 'Mobile Application',
     image: 'https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?auto=format&fit=crop&q=80&w=800',
     tags: ['React Native', 'TypeScript', 'Redux'],
-  },
+  },*/
 ];
 
 function ProjectCard({ project, i }: { project: typeof projects[0]; i: number; key?: React.Key }) {
@@ -86,13 +94,44 @@ function ProjectCard({ project, i }: { project: typeof projects[0]; i: number; k
         {/* Overlay */}
         <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-all duration-500 flex flex-col justify-end p-10 translate-y-6 group-hover:translate-y-0">
           <div className="flex gap-4 mb-6">
-            {[ExternalLink, Github].map((Icon, bi) => (
+            {/* Only show ExternalLink if there's a link property */}
+            {(project as any).link && (
+              <motion.a
+                href={(project as any).link}
+                target="_blank"
+                rel="noopener noreferrer"
+                whileHover={{ scale: 1.15, y: -4, backgroundColor: 'white', color: 'black' }}
+                whileTap={{ scale: 0.95 }}
+                transition={{ duration: 0.2 }}
+                className="bg-black/80 backdrop-blur-md text-white p-4 rounded-2xl border border-white/10 flex items-center justify-center"
+              >
+                <ExternalLink size={24} />
+              </motion.a>
+            )}
+
+            {/* Show Github if there's a github property */}
+            {(project as any).github && (
+              <motion.a
+                href={(project as any).github}
+                target="_blank"
+                rel="noopener noreferrer"
+                whileHover={{ scale: 1.15, y: -4, backgroundColor: 'white', color: 'black' }}
+                whileTap={{ scale: 0.95 }}
+                transition={{ duration: 0.2 }}
+                className="bg-black/80 backdrop-blur-md text-white p-4 rounded-2xl border border-white/10 flex items-center justify-center"
+              >
+                <Github size={24} />
+              </motion.a>
+            )}
+
+            {/* Fallback for projects that don't have links yet to keep the UI looking consistent */}
+            {!(project as any).link && !(project as any).github && [ExternalLink, Github].map((Icon, bi) => (
               <motion.button
                 key={bi}
                 whileHover={{ scale: 1.15, y: -4, backgroundColor: 'white', color: 'black' }}
                 whileTap={{ scale: 0.95 }}
                 transition={{ duration: 0.2 }}
-                className="bg-black/80 backdrop-blur-md text-white p-4 rounded-2xl border border-white/10"
+                className="bg-black/80 backdrop-blur-md text-white p-4 rounded-2xl border border-white/10 flex items-center justify-center"
               >
                 <Icon size={24} />
               </motion.button>

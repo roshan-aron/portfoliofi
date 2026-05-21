@@ -131,7 +131,7 @@ export default function Hero() {
                 scale: isPulling ? [1, 1.3, 1] : 1,
                 rotate: 180,
                 color: themes[themeIndex].color,
-                filter: isPulling 
+                filter: isPulling
                   ? `drop-shadow(0 0 40px ${themes[themeIndex].color}) drop-shadow(0 0 60px ${themes[themeIndex].color})`
                   : `drop-shadow(0 0 20px ${themes[themeIndex].color}) drop-shadow(0 0 30px ${themes[themeIndex].color})`
               }}
@@ -157,7 +157,7 @@ export default function Hero() {
           className="relative w-full lg:w-1/2 aspect-square max-w-md overflow-hidden rounded-[2rem] bg-transparent group"
         >
           <img
-            src="hero.png"
+            src="hero.jpeg"
             alt="Roshan"
             className="w-full h-full object-cover grayscale brightness-50 contrast-125 group-hover:grayscale-0 group-hover:brightness-100 transition-all duration-1000 ease-in-out scale-105 group-hover:scale-100"
             style={{
@@ -209,12 +209,19 @@ export default function Hero() {
             </motion.button>
 
             <div className="flex gap-6">
-              {[Instagram, Linkedin, Github, Mail].map((Icon, i) => (
+              {[
+                { Icon: Instagram, href: "https://www.instagram.com/roshan_aron?igsh=MTc4NXB1Z2N1d2lyMw==" },
+                { Icon: Linkedin, href: "https://www.linkedin.com/in/roshanaron" },
+                { Icon: Github, href: "https://github.com/roshan-aron" },
+                { Icon: Mail, href: "#contact" }
+              ].map(({ Icon, href }, i) => (
                 <motion.a
                   key={i}
-                  href="https://www.instagram.com/roshan_aron?igsh=MTc4NXB1Z2N1d2lyMw=="
+                  href={href}
+                  target={href.startsWith('http') ? "_blank" : undefined}
+                  rel={href.startsWith('http') ? "noopener noreferrer" : undefined}
                   whileHover={{ y: -6, color: 'var(--accent)', filter: 'drop-shadow(0 0 8px var(--accent))' }}
-                  className="text-zinc-700 transition-all duration-300"
+                  className="text-zinc-700 hover:text-white transition-all duration-300"
                 >
                   <Icon size={26} strokeWidth={1} />
                 </motion.a>

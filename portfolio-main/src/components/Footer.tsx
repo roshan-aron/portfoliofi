@@ -3,9 +3,9 @@ import { Instagram, Linkedin, Twitter, Github } from 'lucide-react';
 
 const socials = [
   { icon: Instagram, label: 'Instagram', href: 'https://www.instagram.com/roshan_aron?igsh=MTc4NXB1Z2N1d2lyMw==' },
-  { icon: Linkedin, label: 'LinkedIn', href: '#' },
-  { icon: Twitter, label: 'Twitter', href: '#' },
-  { icon: Github, label: 'GitHub', href: '#' },
+  { icon: Linkedin, label: 'LinkedIn', href: 'https://www.linkedin.com/in/roshanaron' },
+
+  { icon: Github, label: 'GitHub', href: 'https://github.com/roshan-aron' },
 ];
 
 export default function Footer() {
@@ -17,11 +17,11 @@ export default function Footer() {
           whileInView={{ opacity: 1 }}
           className="text-2xl font-bold tracking-[0.2em] uppercase font-display"
         >
-          ROSHAN <span className="text-accent transition-colors">A</span>
+          <span className="text-accent transition-colors"></span>
         </motion.div>
 
         <div className="text-zinc-600 text-[10px] uppercase tracking-[0.5em] font-black text-center md:text-left">
-          &copy; {new Date().getFullYear()} DATA PROTECTED / ARCHITECTURE BY ROBO
+          &copy; {new Date().getFullYear()} ALL RIGHTS RESERVED BY ROSHAN ARON
         </div>
 
         <div className="flex gap-6">
