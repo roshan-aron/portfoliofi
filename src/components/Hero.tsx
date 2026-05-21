@@ -157,7 +157,7 @@ export default function Hero() {
           className="relative w-full lg:w-1/2 aspect-square max-w-md overflow-hidden rounded-[2rem] bg-transparent group"
         >
           <img
-            src="hero.jpeg"
+            src="/hero.jpeg"
             alt="Roshan"
             className="w-full h-full object-cover grayscale brightness-50 contrast-125 group-hover:grayscale-0 group-hover:brightness-100 transition-all duration-1000 ease-in-out scale-105 group-hover:scale-100"
             style={{

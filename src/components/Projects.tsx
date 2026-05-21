@@ -13,7 +13,7 @@ const projects = [
   {
     title: 'Zuno',
     category: 'Music App',
-    image: 'logo.jpeg',
+    image: '/logo.jpeg',
     tags: ['React', 'Node.js', 'Tailwind CSS'],
     github: 'https://github.com/roshan-aron/neoplay',
   },
