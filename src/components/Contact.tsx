@@ -1,7 +1,62 @@
-import { motion } from 'motion/react';
-import { Mail, Phone, MapPin, Send } from 'lucide-react';
+import { motion, AnimatePresence } from 'motion/react';
+import { Mail, Phone, MapPin, Send, CheckCircle, AlertCircle, Loader2 } from 'lucide-react';
+import { useState, useRef, FormEvent } from 'react';
+import emailjs from '@emailjs/browser';
+
+// ============================================================
+// EmailJS Configuration — Follow these steps to set up:
+//
+// 1. Go to https://www.emailjs.com/ and create a free account
+// 2. Add an Email Service (Gmail) → copy your SERVICE_ID
+// 3. Create an Email Template with these variables:
+//    {{from_name}}, {{from_email}}, {{subject}}, {{message}}
+//    → copy your TEMPLATE_ID
+// 4. Go to Account → General → copy your PUBLIC_KEY
+// 5. Replace the values below:
+// ============================================================
+const EMAILJS_SERVICE_ID = 'service_u65mn3c';
+const EMAILJS_TEMPLATE_ID = 'template_qkydzzd';
+const EMAILJS_PUBLIC_KEY = 'N__c8D__TzoDeS7VL';
+
+type FormStatus = 'idle' | 'sending' | 'success' | 'error';
 
 export default function Contact() {
+  const formRef = useRef<HTMLFormElement>(null);
+  const [status, setStatus] = useState<FormStatus>('idle');
+  const [formData, setFormData] = useState({
+    from_name: '',
+    from_email: '',
+    subject: '',
+    message: '',
+  });
+
+  const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
+    setFormData(prev => ({ ...prev, [e.target.name]: e.target.value }));
+  };
+
+  const handleSubmit = async (e: FormEvent) => {
+    e.preventDefault();
+
+    if (!formData.from_name || !formData.from_email || !formData.message) return;
+
+    setStatus('sending');
+
+    try {
+      await emailjs.sendForm(
+        EMAILJS_SERVICE_ID,
+        EMAILJS_TEMPLATE_ID,
+        formRef.current!,
+        EMAILJS_PUBLIC_KEY,
+      );
+      setStatus('success');
+      setFormData({ from_name: '', from_email: '', subject: '', message: '' });
+      setTimeout(() => setStatus('idle'), 5000);
+    } catch {
+      setStatus('error');
+      setTimeout(() => setStatus('idle'), 5000);
+    }
+  };
+
   return (
     <section id="contact" className="py-32 bg-zinc-950 text-white px-8 overflow-hidden">
       <div className="container mx-auto">
@@ -68,13 +123,17 @@ export default function Contact() {
             <div className="bg-black/40 border border-white/5 p-6 md:p-10 lg:p-16 rounded-[2rem] md:rounded-[4rem] backdrop-blur-xl group relative overflow-hidden">
               <div className="absolute top-0 right-0 w-64 h-64 bg-accent/5 rounded-full blur-[100px] -z-10 group-hover:bg-accent/10 transition-all duration-700" />
 
-              <form className="space-y-10 relative z-10">
+              <form ref={formRef} onSubmit={handleSubmit} className="space-y-10 relative z-10">
                 <div className="grid md:grid-cols-2 gap-10">
                   <div className="space-y-3">
                     <label className="text-[10px] uppercase tracking-[0.4em] text-zinc-600 ml-4 font-black">Identity</label>
                     <input
                       type="text"
+                      name="from_name"
+                      value={formData.from_name}
+                      onChange={handleChange}
                       placeholder="NAME"
+                      required
                       className="w-full bg-zinc-900/30 border border-white/5 rounded-2xl px-8 py-5 focus:border-accent/40 outline-none transition-all uppercase text-xs tracking-[0.2em] placeholder:text-zinc-800 focus:bg-zinc-900/60"
                     />
                   </div>
@@ -82,7 +141,11 @@ export default function Contact() {
                     <label className="text-[10px] uppercase tracking-[0.4em] text-zinc-600 ml-4 font-black">Digital Key</label>
                     <input
                       type="email"
+                      name="from_email"
+                      value={formData.from_email}
+                      onChange={handleChange}
                       placeholder="EMAIL"
+                      required
                       className="w-full bg-zinc-900/30 border border-white/5 rounded-2xl px-8 py-5 focus:border-accent/40 outline-none transition-all uppercase text-xs tracking-[0.2em] placeholder:text-zinc-800 focus:bg-zinc-900/60"
                     />
                   </div>
@@ -91,6 +154,9 @@ export default function Contact() {
                   <label className="text-[10px] uppercase tracking-[0.4em] text-zinc-600 ml-4 font-black">Purpose</label>
                   <input
                     type="text"
+                    name="subject"
+                    value={formData.subject}
+                    onChange={handleChange}
                     placeholder="SUBJECT OF DISCUSSION"
                     className="w-full bg-zinc-900/30 border border-white/5 rounded-2xl px-8 py-5 focus:border-accent/40 outline-none transition-all uppercase text-xs tracking-[0.2em] placeholder:text-zinc-800 focus:bg-zinc-900/60"
                   />
@@ -99,17 +165,75 @@ export default function Contact() {
                   <label className="text-[10px] uppercase tracking-[0.4em] text-zinc-600 ml-4 font-black">Transmission</label>
                   <textarea
                     rows={5}
+                    name="message"
+                    value={formData.message}
+                    onChange={handleChange}
                     placeholder="YOUR MESSAGE CONTENT"
+                    required
                     className="w-full bg-zinc-900/30 border border-white/5 rounded-2xl px-8 py-5 focus:border-accent/40 outline-none transition-all uppercase text-xs tracking-[0.2em] placeholder:text-zinc-800 focus:bg-zinc-900/60 resize-none"
                   ></textarea>
                 </div>
+
+                {/* Submit Button with Status States */}
                 <motion.button
-                  whileHover={{ scale: 1.02, backgroundColor: 'white', color: 'black' }}
-                  whileTap={{ scale: 0.98 }}
-                  className="w-full bg-accent text-white font-black uppercase tracking-[0.3em] text-xs py-6 rounded-3xl flex items-center justify-center gap-4 transition-all shadow-2xl shadow-accent/20"
+                  whileHover={status === 'idle' ? { scale: 1.02, backgroundColor: 'white', color: 'black' } : {}}
+                  whileTap={status === 'idle' ? { scale: 0.98 } : {}}
+                  className={`w-full font-black uppercase tracking-[0.3em] text-xs py-6 rounded-3xl flex items-center justify-center gap-4 transition-all shadow-2xl ${
+                    status === 'success'
+                      ? 'bg-emerald-500 text-white shadow-emerald-500/20'
+                      : status === 'error'
+                        ? 'bg-red-500 text-white shadow-red-500/20'
+                        : 'bg-accent text-white shadow-accent/20'
+                  }`}
                   type="submit"
+                  disabled={status === 'sending' || status === 'success'}
                 >
-                  Initiate Connection <Send size={18} />
+                  <AnimatePresence mode="wait">
+                    {status === 'idle' && (
+                      <motion.span
+                        key="idle"
+                        initial={{ opacity: 0, y: 10 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        exit={{ opacity: 0, y: -10 }}
+                        className="flex items-center gap-4"
+                      >
+                        Initiate Connection <Send size={18} />
+                      </motion.span>
+                    )}
+                    {status === 'sending' && (
+                      <motion.span
+                        key="sending"
+                        initial={{ opacity: 0, y: 10 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        exit={{ opacity: 0, y: -10 }}
+                        className="flex items-center gap-4"
+                      >
+                        Transmitting <Loader2 size={18} className="animate-spin" />
+                      </motion.span>
+                    )}
+                    {status === 'success' && (
+                      <motion.span
+                        key="success"
+                        initial={{ opacity: 0, scale: 0.8 }}
+                        animate={{ opacity: 1, scale: 1 }}
+                        exit={{ opacity: 0 }}
+                        className="flex items-center gap-4"
+                      >
+                        Connection Established <CheckCircle size={18} />
+                      </motion.span>
+                    )}
+                    {status === 'error' && (
+                      <motion.span
+                        key="error"
+                        initial={{ opacity: 0, scale: 0.8 }}
+                        animate={{ opacity: 1, scale: 1 }}
+                        exit={{ opacity: 0 }}
+                        className="flex items-center gap-4"
+                      >
+                        Transmission Failed — Retry <AlertCircle size={18} />
+                      </motion.span>
+                    )}
+                  </AnimatePresence>
                 </motion.button>
               </form>
             </div>
