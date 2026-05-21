@@ -65,7 +65,7 @@ export default function About() {
   return (
     <section
       id="about"
-      className="relative py-32 bg-zinc-950 text-white px-8 overflow-hidden"
+      className="relative py-20 md:py-32 bg-zinc-950 text-white px-6 md:px-8 overflow-hidden"
       style={{ perspective: '1200px' }}
     >
       {/* ── Floating particle layer ── */}
@@ -108,7 +108,7 @@ export default function About() {
       />
 
       <div className="container mx-auto max-w-5xl relative z-10">
-        <div className="grid lg:grid-cols-12 gap-16 items-center">
+        <div className="grid lg:grid-cols-12 gap-10 md:gap-16 items-center">
 
           {/* ── Text Content ── */}
           <motion.div
@@ -157,7 +157,7 @@ export default function About() {
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
                   transition={{ duration: 0.7, delay: 0.2 + i * 0.2, ease: 'easeOut' }}
-                  className="text-zinc-400 text-xl md:text-2xl leading-relaxed font-light tracking-wide"
+                  className="text-zinc-400 text-base md:text-xl lg:text-2xl leading-relaxed font-light tracking-wide"
                 >
                   {text}
                 </motion.p>

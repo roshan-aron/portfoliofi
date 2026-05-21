@@ -1,6 +1,6 @@
-import { motion, useAnimate, useMotionValue, useTransform } from 'motion/react';
-import { Instagram, Linkedin, Github, Mail, Download, MoveDown, Lightbulb } from 'lucide-react';
-import { useState, useEffect } from 'react';
+import { motion } from 'motion/react';
+import { Instagram, Linkedin, Github, Mail, Download, MoveDown } from 'lucide-react';
+import { useState, useEffect, useRef } from 'react';
 
 const themes = [
   { color: '#a855f7', name: 'Purple' },
@@ -9,152 +9,39 @@ const themes = [
   { color: '#f97316', name: 'Orange' },
   { color: '#ef4444', name: 'Rose' },
   { color: '#87CEEB', name: 'Blue' },
-  { color: 'yellow', name: 'Yellow' },
-  { color: 'pink', name: 'Pink' },
-  { color: 'cyan', name: 'Cyan' },
-
+  { color: '#facc15', name: 'Yellow' },
+  { color: '#ec4899', name: 'Pink' },
+  { color: '#06b6d4', name: 'Cyan' },
 ];
 
 export default function Hero() {
   const [themeIndex, setThemeIndex] = useState(0);
-  const [isPulling, setIsPulling] = useState(false);
-  const [scope, animate] = useAnimate();
+  const themeIndexRef = useRef(0);
 
-  // Dynamic rope stretching
-  const dragY = useMotionValue(0);
-  const initialRopeHeight = 80;
-  const ropeHeight = useTransform(dragY, (y) => initialRopeHeight + y);
-
-  const switchTheme = () => {
-    const nextIndex = (themeIndex + 1) % themes.length;
-    setThemeIndex(nextIndex);
-    const nextTheme = themes[nextIndex];
-
-    // Update the CSS variable for the whole app
-    document.documentElement.style.setProperty('--accent', nextTheme.color);
-
-    // Visual feedback when switched
-    animate(scope.current, {
-      scale: [1, 1.25, 1],
-      filter: ['brightness(1)', 'brightness(2)', 'brightness(1)']
-    }, { duration: 0.4, ease: "easeOut" });
-  };
-
+  // Auto-cycle accent color every 10 seconds
   useEffect(() => {
     document.documentElement.style.setProperty('--accent', themes[0].color);
+
+    const interval = setInterval(() => {
+      const nextIndex = (themeIndexRef.current + 1) % themes.length;
+      themeIndexRef.current = nextIndex;
+      setThemeIndex(nextIndex);
+      document.documentElement.style.setProperty('--accent', themes[nextIndex].color);
+    }, 10000);
+
+    return () => clearInterval(interval);
   }, []);
 
   return (
     <section id="home" className="relative min-h-screen flex flex-col justify-center items-center overflow-hidden bg-black text-white px-8 py-20 font-sans">
-      {/* Absolute Container for Energy Core Switch */}
-      <div className="absolute top-0 left-0 right-0 h-[400px] pointer-events-none flex justify-center z-50">
-        {/* The Tether (Laser/Cable) */}
-        <motion.div
-          style={{ height: ropeHeight }}
-          className="absolute top-0 w-[1px] bg-gradient-to-b from-transparent via-white/40 to-white shadow-[0_0_8px_rgba(255,255,255,0.4)] origin-top"
-        />
 
-        {/* The Core assembly */}
-        <motion.div
-          ref={scope}
-          drag="y"
-          style={{ y: dragY }}
-          dragConstraints={{ top: 0, bottom: 100 }}
-          dragElastic={0.15}
-          dragSnapToOrigin
-          onDragStart={() => setIsPulling(true)}
-          onDragEnd={(_, info) => {
-            setIsPulling(false);
-            if (info.offset.y > 60) {
-              switchTheme();
-            }
-          }}
-          className="absolute top-[80px] cursor-grab active:cursor-grabbing group pointer-events-auto flex flex-col items-center"
-        >
-          {/* Circular Text Guidance - Perfectly Centered */}
-          <motion.div
-            animate={{ rotate: 360 }}
-            transition={{ duration: 30, repeat: Infinity, ease: "linear" }}
-            className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-48 h-48 flex items-center justify-center pointer-events-none opacity-0 group-hover:opacity-40 transition-opacity duration-700"
-          >
-            <svg className="w-full h-full text-[7px] tracking-[0.4em] fill-white uppercase font-black">
-              <path id="heroCirclePath" d="M 20,50 A 30,30 0 1,1 80,50 A 30,30 0 1,1 20,50" fill="transparent" />
-              <text>
-                <textPath href="#heroCirclePath">PULL DOWN TO REWIRE REALITY • </textPath>
-              </text>
-            </svg>
-          </motion.div>
-
-          {/* Refraction Rings */}
-          <motion.div
-            animate={{
-              rotate: [0, 180, 360],
-              scale: isPulling ? 1.2 : 1
-            }}
-            transition={{
-              rotate: { duration: 10, repeat: Infinity, ease: "linear" },
-              scale: { duration: 0.3 }
-            }}
-            className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-32 h-32 border border-white/5 rounded-full"
-          />
-          <motion.div
-            animate={{
-              rotate: [360, 180, 0],
-              scale: isPulling ? 1.4 : 1
-            }}
-            transition={{
-              rotate: { duration: 15, repeat: Infinity, ease: "linear" },
-              scale: { duration: 0.3 }
-            }}
-            className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-40 h-40 border border-white/10 rounded-full border-dashed"
-          />
-
-          {/* Main Energy Glow */}
-          <motion.div
-            animate={{
-              scale: isPulling ? 2.8 : 1.2,
-              opacity: isPulling ? 0.9 : 0.3,
-              backgroundColor: themes[themeIndex].color,
-              boxShadow: `0 0 100px ${themes[themeIndex].color}, 0 0 200px ${themes[themeIndex].color}33`,
-            }}
-            className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-16 h-16 rounded-full blur-3xl -z-10 transition-all duration-500"
-          />
-
-          {/* The Prismatic Core Body */}
-          <div className="relative flex flex-col items-center select-none pt-4">
-            {/* Upper Connector */}
-            <div className="w-1.5 h-12 bg-gradient-to-b from-white/20 to-zinc-800 rounded-full z-20 mb-[-8px]" />
-
-            {/* The Core */}
-            <motion.div
-              animate={{
-                scale: isPulling ? [1, 1.3, 1] : 1,
-                rotate: 180,
-                color: themes[themeIndex].color,
-                filter: isPulling
-                  ? `drop-shadow(0 0 40px ${themes[themeIndex].color}) drop-shadow(0 0 60px ${themes[themeIndex].color})`
-                  : `drop-shadow(0 0 20px ${themes[themeIndex].color}) drop-shadow(0 0 30px ${themes[themeIndex].color})`
-              }}
-              transition={{
-                scale: { repeat: isPulling ? Infinity : 0, duration: 0.8 },
-                color: { duration: 0.5 },
-                filter: { duration: 0.3 }
-              }}
-              className="relative flex items-center justify-center z-10 mt-2"
-            >
-              <Lightbulb size={56} strokeWidth={1.5} />
-            </motion.div>
-          </div>
-        </motion.div>
-      </div>
-
-      <div className="container mx-auto flex flex-col lg:flex-row items-center justify-between gap-16 z-10 mt-32">
+      <div className="container mx-auto flex flex-col lg:flex-row items-center justify-between gap-8 md:gap-16 z-10 mt-16 md:mt-32">
         {/* Profile Image with Depth */}
         <motion.div
           initial={{ opacity: 0, x: -50 }}
           whileInView={{ opacity: 1, x: 0 }}
           transition={{ duration: 1, ease: "easeOut" }}
-          className="relative w-full lg:w-1/2 aspect-square max-w-md overflow-hidden rounded-[2rem] bg-transparent group"
+          className="relative w-full lg:w-1/2 aspect-square max-w-[280px] md:max-w-md mx-auto lg:mx-0 overflow-hidden rounded-[2rem] bg-transparent group"
         >
           <img
             src="/hero.jpeg"
@@ -169,7 +56,7 @@ export default function Hero() {
         </motion.div>
 
         {/* Text Content */}
-        <div className="w-full lg:w-1/2 space-y-10 text-center lg:text-left">
+        <div className="w-full lg:w-1/2 space-y-6 md:space-y-10 text-center lg:text-left">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -177,9 +64,9 @@ export default function Hero() {
           >
             <div className="flex items-center justify-center lg:justify-start gap-4 mb-6">
               <div className="h-[1px] w-8 bg-accent transition-colors" />
-              <span className="text-accent font-bold tracking-[0.6em] text-[10px] md:text-xs uppercase transition-colors">Digital Craftsman</span>
+              <span className="text-accent font-bold tracking-[0.3em] md:tracking-[0.6em] text-[10px] md:text-xs uppercase transition-colors">Digital Craftsman</span>
             </div>
-            <h1 className="text-6xl md:text-9xl font-bold leading-[0.85] tracking-tighter uppercase font-display">
+            <h1 className="text-5xl md:text-7xl lg:text-9xl font-bold leading-[0.85] tracking-tighter uppercase font-display">
               I AM <span className="text-accent block transition-colors duration-700">ROSHAN</span>
             </h1>
           </motion.div>
@@ -188,13 +75,13 @@ export default function Hero() {
             initial={{ opacity: 0 }}
             whileInView={{ opacity: 1 }}
             transition={{ duration: 0.8, delay: 0.3 }}
-            className="text-zinc-500 max-w-xl mx-auto lg:mx-0 text-lg md:text-xl leading-relaxed uppercase tracking-wider font-light"
+            className="text-zinc-500 max-w-xl mx-auto lg:mx-0 text-sm md:text-lg lg:text-xl leading-relaxed uppercase tracking-wide md:tracking-wider font-light"
           >
             Engineering <span className="text-white">high-performance</span> digital products.
             Student by day, <span className="text-accent font-medium">visionary creator</span> by night.
           </motion.p>
 
-          <div className="flex flex-wrap items-center justify-center lg:justify-start gap-8 pt-4">
+          <div className="flex flex-col sm:flex-row flex-wrap items-center justify-center lg:justify-start gap-6 md:gap-8 pt-4">
             <motion.button
               whileHover={{
                 scale: 1.05,
@@ -203,7 +90,7 @@ export default function Hero() {
                 boxShadow: '0 0 30px rgba(255,255,255,0.2)'
               }}
               whileTap={{ scale: 0.95 }}
-              className="flex items-center gap-4 bg-accent text-white px-12 py-5 rounded-full font-bold uppercase tracking-[0.2em] text-sm transition-all duration-500 shadow-2xl shadow-accent/20"
+              className="flex items-center gap-3 md:gap-4 bg-accent text-white px-8 md:px-12 py-4 md:py-5 rounded-full font-bold uppercase tracking-[0.15em] md:tracking-[0.2em] text-xs md:text-sm transition-all duration-500 shadow-2xl shadow-accent/20"
             >
               RESUME <Download size={20} />
             </motion.button>

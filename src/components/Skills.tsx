@@ -10,7 +10,7 @@ const skillCategories = [
   {
     title: 'Backend',
     icon: Database,
-    skills: ['mysql', 'mongodb'],
+    skills: ['MySQL', 'MongoDB'],
   },
   /* {
      title: 'Design & UI/UX',
@@ -45,13 +45,13 @@ export default function Skills() {
               />
               <h2 className="text-sm font-bold tracking-[0.4em] text-accent uppercase transition-colors">Technical Arsenal</h2>
             </div>
-            <h3 className="text-5xl md:text-8xl font-bold uppercase tracking-tighter font-display leading-[0.85]">
+            <h3 className="text-4xl md:text-5xl lg:text-8xl font-bold uppercase tracking-tighter font-display leading-[0.85]">
               Core <br /> <span className="text-accent italic font-light transition-colors">Capabilities</span>
             </h3>
           </motion.div>
         </div>
 
-        <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 md:gap-8">
           {skillCategories.map((category, idx) => (
             <motion.div
               key={category.title}

@@ -5,7 +5,7 @@ export default function Contact() {
   return (
     <section id="contact" className="py-32 bg-zinc-950 text-white px-8 overflow-hidden">
       <div className="container mx-auto">
-        <div className="max-w-6xl mx-auto grid lg:grid-cols-12 gap-20">
+        <div className="max-w-6xl mx-auto grid lg:grid-cols-12 gap-12 md:gap-20">
           {/* Info Side */}
           <motion.div
             initial={{ opacity: 0, x: -40 }}
@@ -25,7 +25,7 @@ export default function Contact() {
                 />
                 <h2 className="text-sm font-bold tracking-[0.4em] text-accent uppercase transition-colors">Interaction</h2>
               </div>
-              <h3 className="text-6xl md:text-7xl font-bold uppercase tracking-tighter leading-none font-display">
+              <h3 className="text-4xl md:text-6xl lg:text-7xl font-bold uppercase tracking-tighter leading-none font-display">
                 Ready to <br />
                 <span className="text-accent transition-colors italic font-light">Collaborate?</span>
               </h3>
@@ -45,12 +45,12 @@ export default function Contact() {
                   transition={{ delay: 0.2 + i * 0.1 }}
                   className="flex items-center gap-6 group cursor-pointer"
                 >
-                  <div className="bg-zinc-900 w-16 h-16 flex items-center justify-center rounded-2xl group-hover:bg-accent group-hover:text-white transition-all duration-500 scale-90 group-hover:scale-100 group-hover:rotate-6">
+                  <div className="bg-zinc-900 w-12 h-12 md:w-16 md:h-16 flex-shrink-0 flex items-center justify-center rounded-2xl group-hover:bg-accent group-hover:text-white transition-all duration-500 scale-90 group-hover:scale-100 group-hover:rotate-6">
                     <item.icon size={26} className="text-accent group-hover:text-white transition-colors" />
                   </div>
                   <div>
                     <p className="text-[10px] text-zinc-600 uppercase tracking-[0.3em] font-bold mb-1">{item.label}</p>
-                    <p className="text-lg font-bold uppercase tracking-tight">{item.value}</p>
+                    <p className="text-sm md:text-lg font-bold uppercase tracking-tight break-all md:break-normal">{item.value}</p>
                   </div>
                 </motion.div>
               ))}
@@ -65,7 +65,7 @@ export default function Contact() {
             transition={{ duration: 0.8, ease: "easeOut" }}
             className="lg:col-span-7"
           >
-            <div className="bg-black/40 border border-white/5 p-10 md:p-16 rounded-[4rem] backdrop-blur-xl group relative overflow-hidden">
+            <div className="bg-black/40 border border-white/5 p-6 md:p-10 lg:p-16 rounded-[2rem] md:rounded-[4rem] backdrop-blur-xl group relative overflow-hidden">
               <div className="absolute top-0 right-0 w-64 h-64 bg-accent/5 rounded-full blur-[100px] -z-10 group-hover:bg-accent/10 transition-all duration-700" />
 
               <form className="space-y-10 relative z-10">

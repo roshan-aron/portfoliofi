@@ -53,13 +53,13 @@ export default function Certificates() {
               />
               <h2 className="text-sm font-bold tracking-[0.4em] text-accent uppercase transition-colors">Verifiable Credentials</h2>
             </div>
-            <h3 className="text-5xl md:text-8xl font-bold uppercase tracking-tighter font-display leading-[0.85]">
+            <h3 className="text-4xl md:text-5xl lg:text-8xl font-bold uppercase tracking-tighter font-display leading-[0.85]">
               Honors & <br /> <span className="text-accent italic font-light transition-colors">Awards</span>
             </h3>
           </motion.div>
         </div>
 
-        <div className="grid md:grid-cols-2 lg:grid-cols-2 gap-8">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-8">
           {certificates.map((cert, idx) => (
             <motion.div
               key={cert.title}
@@ -67,7 +67,7 @@ export default function Certificates() {
               whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: true }}
               transition={{ delay: idx * 0.1 }}
-              className="group flex items-center gap-8 p-8 rounded-3xl bg-zinc-900/40 border border-white/5 hover:bg-zinc-900 transition-all duration-500 hover:border-accent/30"
+              className="group flex flex-col sm:flex-row items-start sm:items-center gap-6 md:gap-8 p-6 md:p-8 rounded-3xl bg-zinc-900/40 border border-white/5 hover:bg-zinc-900 transition-all duration-500 hover:border-accent/30"
             >
               <div className="flex-shrink-0 w-20 h-20 rounded-2xl bg-black border border-white/10 flex items-center justify-center group-hover:scale-110 group-hover:bg-accent/10 transition-all duration-500 overflow-hidden relative">
                 <cert.icon size={32} className="text-zinc-500 group-hover:text-accent transition-colors" />

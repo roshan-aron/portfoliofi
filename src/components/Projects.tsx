@@ -92,7 +92,7 @@ function ProjectCard({ project, i }: { project: typeof projects[0]; i: number; k
         />
 
         {/* Overlay */}
-        <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-all duration-500 flex flex-col justify-end p-10 translate-y-6 group-hover:translate-y-0">
+        <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-all duration-500 flex flex-col justify-end p-6 md:p-10 translate-y-6 group-hover:translate-y-0">
           <div className="flex gap-4 mb-6">
             {/* Only show ExternalLink if there's a link property */}
             {(project as any).link && (
@@ -148,8 +148,8 @@ function ProjectCard({ project, i }: { project: typeof projects[0]; i: number; k
         style={{ transform: 'translateZ(30px)' }}
         className="space-y-4 px-4"
       >
-        <div className="flex justify-between items-baseline">
-          <h4 className="text-3xl md:text-4xl font-bold uppercase tracking-tight group-hover:text-accent transition-colors duration-500">
+        <div className="flex flex-col sm:flex-row justify-between items-start sm:items-baseline gap-2">
+          <h4 className="text-2xl md:text-3xl lg:text-4xl font-bold uppercase tracking-tight group-hover:text-accent transition-colors duration-500">
             {project.title}
           </h4>
           <p className="text-zinc-600 text-xs font-bold tracking-[0.3em] uppercase">{project.category}</p>
@@ -204,7 +204,7 @@ export default function Projects() {
               />
               <h2 className="text-sm font-bold tracking-[0.4em] text-accent uppercase transition-colors">Portfolio Showcase</h2>
             </div>
-            <h3 className="text-5xl md:text-8xl font-bold uppercase tracking-tighter font-display leading-[0.85]">
+            <h3 className="text-4xl md:text-5xl lg:text-8xl font-bold uppercase tracking-tighter font-display leading-[0.85]">
               Impactful <br /> <span className="text-accent italic font-light transition-colors">Solutions</span>
             </h3>
           </motion.div>
@@ -220,7 +220,7 @@ export default function Projects() {
           </motion.p>
         </div>
 
-        <div className="grid md:grid-cols-2 gap-x-12 gap-y-24">
+        <div className="grid sm:grid-cols-1 md:grid-cols-2 gap-x-8 md:gap-x-12 gap-y-16 md:gap-y-24">
           {projects.map((project, i) => (
             <ProjectCard key={project.title} project={project} i={i} />
           ))}
