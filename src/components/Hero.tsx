@@ -82,7 +82,9 @@ export default function Hero() {
           </motion.p>
 
           <div className="flex flex-col sm:flex-row flex-wrap items-center justify-center lg:justify-start gap-6 md:gap-8 pt-4">
-            <motion.button
+            <motion.a
+              href="/Roshan A.pdf"
+              download="Roshan_A_Resume.pdf"
               whileHover={{
                 scale: 1.05,
                 backgroundColor: 'white',
@@ -90,10 +92,10 @@ export default function Hero() {
                 boxShadow: '0 0 30px rgba(255,255,255,0.2)'
               }}
               whileTap={{ scale: 0.95 }}
-              className="flex items-center gap-3 md:gap-4 bg-accent text-white px-8 md:px-12 py-4 md:py-5 rounded-full font-bold uppercase tracking-[0.15em] md:tracking-[0.2em] text-xs md:text-sm transition-all duration-500 shadow-2xl shadow-accent/20"
+              className="flex items-center gap-3 md:gap-4 bg-accent text-white px-8 md:px-12 py-4 md:py-5 rounded-full font-bold uppercase tracking-[0.15em] md:tracking-[0.2em] text-xs md:text-sm transition-all duration-500 shadow-2xl shadow-accent/20 cursor-pointer"
             >
               RESUME <Download size={20} />
-            </motion.button>
+            </motion.a>
 
             <div className="flex gap-6">
               {[
